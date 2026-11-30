@@ -1,7 +1,11 @@
 # Databricks notebook source
+### Defining the catalog
+
 catalog = "workspace"
 
 # COMMAND ----------
+
+### Loading relevant silver layer tables
 
 from pyspark.sql import functions as F
 
@@ -10,6 +14,8 @@ orders = spark.table(f"{catalog}.silver.orders")
 order_items = spark.table(f"{catalog}.silver.order_items")
 
 # COMMAND ----------
+
+### Building customer order metrics
 
 customer_orders = (
     orders
@@ -36,6 +42,8 @@ customer_spending = (
 
 # COMMAND ----------
 
+### Combining customer metrics data
+
 gold_customer_analytics = (
     customers
     .join(customer_orders, "customer_id", "left")
@@ -51,12 +59,16 @@ gold_customer_analytics = (
 
 # COMMAND ----------
 
+### Saving table to the gold layer
+
 gold_customer_analytics.write \
     .format("delta") \
     .mode("overwrite") \
     .saveAsTable(f"{catalog}.gold.customer_analytics")
 
 # COMMAND ----------
+
+### Verifying the table created
 
 spark.table(f"{catalog}.gold.customer_analytics").count()
 spark.table(f"{catalog}.gold.customer_analytics").display()
