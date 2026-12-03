@@ -20,7 +20,12 @@ order_items = spark.table(f"{catalog}.silver.order_items")
 customer_orders = (
     orders
     .filter(F.col("order_status") == "delivered")
-    .groupBy("customer_id")
+    .join(
+        customers.select("customer_id", "customer_unique_id"),
+        "customer_id",
+        "inner"
+    )
+    .groupBy("customer_unique_id")
     .agg(
         F.countDistinct("order_id").alias("total_orders"),
         F.min("order_purchase_timestamp").alias("first_order_date"),
@@ -42,11 +47,12 @@ customer_spending = (
 
 # COMMAND ----------
 
+# DBTITLE 1,Combining customer metrics data
 ### Combining customer metrics data
 
 gold_customer_analytics = (
     customers
-    .join(customer_orders, "customer_id", "left")
+    .join(customer_orders, "customer_unique_id", "left")
     .join(customer_spending, "customer_id", "left")
     .withColumn(
         "avg_order_value",
@@ -71,4 +77,4 @@ gold_customer_analytics.write \
 ### Verifying the table created
 
 spark.table(f"{catalog}.gold.customer_analytics").count()
-spark.table(f"{catalog}.gold.customer_analytics").display()
+display(spark.table(f"{catalog}.gold.customer_analytics"))
