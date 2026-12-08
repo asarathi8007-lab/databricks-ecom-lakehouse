@@ -69,32 +69,37 @@ The Databricks dashboard provides the following insights:
 - Monthly Order Volume Trend
 
 
+
 ## Dashboard
 
-### E-Commerce Sales & Business Analytics Dashboard
+The Databricks AI/BI dashboard provides insights into sales, customers, products, payments, deliveries, and reviews.
 
 [View Dashboard PDF](screenshots/E-Commerce%20Sales%20%26%20Business%20Analytics%20Dashboard.pdf)
 
 [Open Live Databricks Dashboard](https://dbc-038472a2-5bfb.cloud.databricks.com/dashboardsv3/01f1f2bc2f9c1c1eb67d586b9cf2678b/published?o=7474647819180217)
 
-
 ## Repository Structure
 
 ```text
-databricks-ecommerce-lakehouse/
-│
+databricks-ecom-lakehouse/
+├── docs/
+│   └── architecture.md
 ├── notebooks/
-│   ├── Bronze notebooks
-│   ├── Silver notebooks
-│   └── Gold notebooks
-│
+│   ├── bronze/
+│   ├── silver/
+│   └── gold/
 ├── screenshots/
-│   └── E-Commerce Sales & Business Analytics Dashboard.pdf
-│
+│   ├── E-Commerce Sales & Business Analytics Dashboard.pdf
+│   └── README.md
+├── data/
+├── sql/
+├── src/
+├── tests/
+├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
-*The folder names above describe the intended organization; adjust them to match the actual repository structure.*
 
 ## Key Learning Outcomes
 
