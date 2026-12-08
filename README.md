@@ -68,7 +68,7 @@ The Databricks dashboard provides the following insights:
 - Customer Spending Analysis
 - Monthly Order Volume Trend
 
-![E-Commerce Analytics Dashboard](screenshots/E-Commerce Sales & Business Analytics Dashboard.pdf)
+![E-Commerce Analytics Dashboard]([screenshots/E-Commerce Sales & Business Analytics Dashboard.pdf](https://dbc-038472a2-5bfb.cloud.databricks.com/dashboardsv3/01f1f2bc2f9c1c1eb67d586b9cf2678b/published?o=7474647819180217))
 
 ## Repository Structure
 
