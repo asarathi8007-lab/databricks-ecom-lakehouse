@@ -52,7 +52,7 @@ The Gold layer contains six analytical tables:
 5. **Delivery Analytics** – Delivery duration and delivery performance.
 6. **Review Analytics** – Customer review scores and sentiment categories.
 
-## Dashboard
+## Dashboard Contents
 
 The Databricks dashboard provides the following insights:
 
