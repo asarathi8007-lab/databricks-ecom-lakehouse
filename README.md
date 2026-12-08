@@ -75,7 +75,7 @@ The Databricks dashboard provides the following insights:
 ```text
 databricks-ecommerce-lakehouse/
 │
-├── notebook/
+├── notebooks/
 │   ├── Bronze notebooks
 │   ├── Silver notebooks
 │   └── Gold notebooks
