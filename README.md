@@ -80,8 +80,8 @@ databricks-ecommerce-lakehouse/
 │   ├── Silver notebooks
 │   └── Gold notebooks
 │
-├── images/
-│   └── ecommerce_dashboard.png
+├── screenshots/
+│   └── ecommerce_dashboard.pdf
 │
 └── README.md
 ```
