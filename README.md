@@ -1,52 +1,105 @@
+# E-Commerce Data Engineering & Analytics Platform
 
-# E-Commerce Lakehouse Using Databricks
+An end-to-end E-Commerce Lakehouse project built using **Databricks, PySpark, SQL, and Delta Lake**. This project processes raw e-commerce data through a Medallion Architecture and transforms it into business-ready analytics.
 
 ## Project Overview
-End-to-end data engineering pipeline
-built using Databricks, PySpark, Delta
-Lake and SQL.
+
+This project uses the Olist Brazilian E-Commerce dataset to build a data engineering pipeline and generate insights into sales, customers, products, payments, deliveries, and customer reviews.
 
 ## Architecture
-Bronze -> Silver -> Gold
+
+The project follows the Medallion Architecture:
+
+- **Bronze Layer:** Ingests raw CSV datasets into Delta tables.
+- **Silver Layer:** Cleans, transforms, and prepares the data for analysis.
+- **Gold Layer:** Creates analytical tables for business reporting and dashboards.
+
+`Bronze → Silver → Gold → Databricks AI/BI Dashboard`
 
 ## Technology Stack
+
 - Databricks
 - PySpark
-- Python
 - SQL
 - Delta Lake
+- Databricks AI/BI Dashboards
 - GitHub
 
-## Data Sources
-Brazilian E-Commerce Dataset (Olist)
+## Dataset
 
-## Project Implementation
-1. Raw data ingestion
-2. Bronze Delta tables
-3. Silver transformations
-4. Gold analytical tables
-5. Data quality validation
-6. Workflow automation
-7. SQL analytics dashboard
+The project uses the Olist Brazilian E-Commerce dataset.
 
-## Business Use Cases
-- Revenue analysis
-- Customer segmentation
-- Product performance
-- Delivery analysis
-- Payment trends
+| Dataset | Bronze Records |
+|---|---:|
+| Customers | 99,441 |
+| Orders | 99,441 |
+| Order Items | 112,650 |
+| Payments | 103,886 |
+| Products | 32,951 |
+| Reviews | 98,410 |
+| Sellers | 3,095 |
+| Geolocation | 738,332 |
+| Category Translation | 71 |
+
+## Gold Analytics Tables
+
+The Gold layer contains six analytical tables:
+
+1. **Sales Summary** – Monthly revenue, orders, customers, and average order value.
+2. **Customer Analytics** – Customer-level spending and order analysis.
+3. **Product Performance** – Product revenue, units sold, and order performance.
+4. **Payment Analytics** – Payment methods, transaction values, and installments.
+5. **Delivery Analytics** – Delivery duration and delivery performance.
+6. **Review Analytics** – Customer review scores and sentiment categories.
+
+## Dashboard
+
+The Databricks dashboard provides the following insights:
+
+- Total Revenue
+- Total Orders
+- Unique Customers
+- Average Order Value
+- Monthly Revenue Trend
+- Payment Method Distribution
+- Delivery Performance
+- Customer Review Distribution
+- Top 10 Products by Revenue
+- Customer Spending Analysis
+- Monthly Order Volume Trend
+
+![E-Commerce Analytics Dashboard](images/ecommerce_dashboard.png)
 
 ## Repository Structure
-See notebooks/, src/, sql/, tests/
-and docs/ for implementation.
 
-## Results
-Add actual pipeline execution metrics,
-data quality results and dashboard screenshots.
+```text
+databricks-ecommerce-lakehouse/
+│
+├── notebook/
+│   ├── Bronze notebooks
+│   ├── Silver notebooks
+│   └── Gold notebooks
+│
+├── images/
+│   └── ecommerce_dashboard.png
+│
+└── README.md
+```
 
-## How to Run
-Include setup requirements and
-step-by-step execution instructions.
+*The folder names above describe the intended organization; adjust them to match the actual repository structure.*
 
-## Author
-Your Name
+## Key Learning Outcomes
+
+- Building a data pipeline using PySpark.
+- Implementing Medallion Architecture.
+- Working with Delta tables in Databricks.
+- Performing data cleaning and transformations.
+- Writing analytical SQL queries.
+- Developing business intelligence dashboards.
+- Managing project code using GitHub.
+
+## Project Status
+
+**Completed:** Bronze ingestion, Silver transformations, Gold analytics, and Databricks dashboard.
+
+**Future Enhancements:** Pipeline orchestration, automated data quality checks, incremental processing, and performance optimization.
