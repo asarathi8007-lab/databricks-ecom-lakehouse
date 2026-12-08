@@ -100,4 +100,53 @@ The Gold layer contains business-oriented analytical tables created using PySpar
 
 ## 5. Dashboard and Reporting
 
-The Gold tables are used to build a
+The Gold tables are used to build a Databricks AI/BI dashboard.
+
+The dashboard provides the following insights:
+
+- Total Revenue
+- Total Orders
+- Unique Customers
+- Average Order Value
+- Monthly Revenue Trend
+- Payment Method Distribution
+- Delivery Performance
+- Customer Review Distribution
+- Top 10 Products by Revenue
+- Customer Spending Analysis
+- Monthly Order Volume Trend
+
+## 6. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Databricks | Data engineering and analytics platform |
+| PySpark | Data ingestion and transformation |
+| SQL | Analytical queries and reporting |
+| Delta Lake | Reliable data storage |
+| Medallion Architecture | Data organization |
+| Databricks AI/BI | Dashboard and visualization |
+| GitHub | Version control and documentation |
+
+## 7. Data Flow Summary
+
+1. Raw Olist CSV datasets are loaded into Databricks.
+2. The Bronze layer stores ingested data as Delta tables.
+3. The Silver layer cleans and transforms the data.
+4. The Gold layer generates six analytical datasets.
+5. SQL queries analyze business metrics.
+6. Databricks AI/BI dashboards visualize the results.
+
+## 8. Future Enhancements
+
+- Automated pipeline orchestration using Databricks Workflows.
+- Incremental data processing.
+- Automated data quality validation.
+- Pipeline monitoring and error handling.
+- Query and storage performance optimization.
+
+---
+
+**Project:** E-Commerce Data Engineering & Analytics Platform  
+**Architecture:** Medallion Architecture (Bronze → Silver → Gold)  
+**Platform:** Databricks
