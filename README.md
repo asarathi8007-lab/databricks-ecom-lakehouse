@@ -81,7 +81,7 @@ databricks-ecommerce-lakehouse/
 │   └── Gold notebooks
 │
 ├── screenshots/
-│   └── ecommerce_dashboard.pdf
+│   └── E-Commerce Sales & Business Analytics Dashboard.pdf
 │
 └── README.md
 ```
