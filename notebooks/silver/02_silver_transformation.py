@@ -180,6 +180,32 @@ items_clean.write \
 print("Silver order_items transformation completed!")
 print("Cleaned records:", items_clean.count())
 
+# Validate numeric columns after type conversion
+
+print(
+    "Invalid order_item_id:",
+    items_clean.filter(F.col("order_item_id").isNull()).count()
+)
+
+print(
+    "Invalid price:",
+    items_clean.filter(F.col("price").isNull()).count()
+)
+
+print(
+    "Invalid freight_value:",
+    items_clean.filter(F.col("freight_value").isNull()).count()
+)
+
+print(
+    "Negative price records:",
+    items_clean.filter(F.col("price") < 0).count()
+)
+
+print(
+    "Negative freight records:",
+    items_clean.filter(F.col("freight_value") < 0).count()
+)
 
 # COMMAND ----------
 
@@ -679,7 +705,7 @@ silver_categories.printSchema()
 
 # COMMAND ----------
 
-### Sliver layer final verification
+### Silver layer final verification
 
 silver_tables = [
     "customers",
