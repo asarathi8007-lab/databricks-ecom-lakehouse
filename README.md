@@ -78,6 +78,7 @@ The Databricks AI/BI dashboard provides insights into sales, customers, products
 
 [Open Live Databricks Dashboard](https://dbc-038472a2-5bfb.cloud.databricks.com/dashboardsv3/01f1f2bc2f9c1c1eb67d586b9cf2678b/published?o=7474647819180217)
 
+
 ## Repository Structure
 
 ```text
@@ -86,19 +87,43 @@ databricks-ecom-lakehouse/
 │   └── architecture.md
 ├── notebooks/
 │   ├── bronze/
+│   │   └── 01_bronze_ingestion.py
 │   ├── silver/
+│   │   └── 02_silver_transformation.py
 │   └── gold/
+│       ├── 01_gold_sales_summary.py
+│       ├── 02_gold_customer_analytics.py
+│       ├── 03_gold_product_performance.py
+│       ├── 04_gold_payment_analytics.py
+│       ├── 05_gold_delivery_analytics.py
+│       ├── 06_gold_review_analytics.py
+│       └── 07_gold_sql_analytics.py
 ├── screenshots/
-│   ├── E-Commerce Sales & Business Analytics Dashboard.pdf
-│   └── README.md
-├── data/
-├── sql/
-├── src/
-├── tests/
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
+
+## Notebooks
+
+### Bronze Layer
+- [Bronze Data Ingestion](notebooks/bronze/01_bronze_ingestion.py)
+
+### Silver Layer
+- [Silver Data Transformation](notebooks/silver/02_silver_transformation.py)
+
+### Gold Layer
+- [Sales Summary](notebooks/gold/01_gold_sales_summary.py)
+- [Customer Analytics](notebooks/gold/02_gold_customer_analytics.py)
+- [Product Performance](notebooks/gold/03_gold_product_performance.py)
+- [Payment Analytics](notebooks/gold/04_gold_payment_analytics.py)
+- [Delivery Analytics](notebooks/gold/05_gold_delivery_analytics.py)
+- [Review Analytics](notebooks/gold/06_gold_review_analytics.py)
+- [SQL Analytics](notebooks/gold/07_gold_sql_analytics.py)
+
+### Architecture
+- [View Project Architecture](docs/architecture.md)
+
 
 
 ## Key Learning Outcomes
