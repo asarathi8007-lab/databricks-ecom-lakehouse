@@ -106,6 +106,37 @@ orders_clean.write \
 print("Silver orders transformation completed!")
 print("Cleaned order records:", orders_clean.count())
 
+# Investigate delivered orders with missing delivery dates
+
+display(
+    orders_clean
+    .filter(
+        (F.col("order_status") == "delivered") &
+        (F.col("order_delivered_customer_date").isNull())
+    )
+    .select(
+        "order_id",
+        "order_status",
+        "order_purchase_timestamp",
+        "order_approved_at",
+        "order_delivered_carrier_date",
+        "order_delivered_customer_date",
+        "order_estimated_delivery_date"
+    )
+)
+
+# Analyse missing delivery dates by order status
+
+display(
+    orders_clean
+    .filter(
+        F.col("order_delivered_customer_date").isNull()
+    )
+    .groupBy("order_status")
+    .count()
+    .orderBy(F.desc("count"))
+)
+
 # Validate order timestamp conversions
 
 for column in timestamp_columns:
@@ -115,6 +146,18 @@ for column in timestamp_columns:
             F.col(column).isNull()
         ).count()
     )
+
+# Validate delivered orders with missing delivery timestamps
+
+delivered_missing_dates = orders_clean.filter(
+    (F.col("order_status") == "delivered") &
+    (F.col("order_delivered_customer_date").isNull())
+).count()
+
+print(
+    "Delivered orders with missing delivery dates:",
+    delivered_missing_dates
+)
 
 
 # COMMAND ----------
