@@ -55,6 +55,17 @@ Validation areas:
 | Gold analytics verification | Passed |
 | Dashboard KPI validation | Passed |
 
+### Orders
+- Total records retained: 99,441
+- Missing purchase timestamps: 0
+- Missing approval timestamps: 160
+- Missing carrier delivery timestamps: 1,783
+- Missing customer delivery timestamps: 2,965
+- Missing estimated delivery timestamps: 0
+- Delivered orders with missing customer delivery timestamps: 8
+- Missing timestamps were preserved as NULL rather than replaced with artificial values.
+- The 8 delivered-order anomalies were identified and retained for data-quality transparency.
+
 ### Customer Analytics Validation
 
 - Total records: 96,096
