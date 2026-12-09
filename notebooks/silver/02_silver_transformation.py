@@ -106,6 +106,16 @@ orders_clean.write \
 print("Silver orders transformation completed!")
 print("Cleaned order records:", orders_clean.count())
 
+# Validate order timestamp conversions
+
+for column in timestamp_columns:
+    print(
+        f"Missing {column}:",
+        orders_clean.filter(
+            F.col(column).isNull()
+        ).count()
+    )
+
 
 # COMMAND ----------
 
