@@ -72,4 +72,46 @@ if invalid_reviews_test.count() == 0:
 else:
     print("ERROR: Invalid review IDs found. Bronze table was not overwritten.")
 
+# COMMAND ----------
+
+### To inspect bronze layer review table schema
+
+reviews = spark.table("workspace.bronze.reviews")
+
+# Display column names and data types
+reviews.printSchema()
+
+# Display sample records
+display(reviews.limit(10))
+
+# COMMAND ----------
+
+### Check for malformed records in review table after transformation
+
+
+reviews = spark.table("workspace.bronze.reviews")
+
+# Count rows with missing review IDs
+print(
+    "Rows with missing review_id:",
+    reviews.filter(F.col("review_id").isNull()).count()
+)
+
+# Count rows with invalid review IDs
+print(
+    "Rows with unexpected review_id:",
+    reviews.filter(
+        ~F.col("review_id").rlike("^[a-f0-9]{32}$") &
+        F.col("review_id").isNotNull()
+    ).count()
+)
+
+# Inspect malformed records
+display(
+    reviews.filter(
+        F.col("review_id").isNull() |
+        ~F.col("review_id").rlike("^[a-f0-9]{32}$")
+    )
+)
+
 
