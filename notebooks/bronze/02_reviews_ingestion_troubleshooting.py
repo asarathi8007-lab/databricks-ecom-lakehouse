@@ -1,6 +1,5 @@
 ### Inspect the records in review before changing the bronze layer file
-from pyspark.sql import functions as F
-from pyspark.sql.window import Window
+
 catalog = "workspace"
 
 
