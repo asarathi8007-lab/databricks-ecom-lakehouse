@@ -32,11 +32,6 @@ print("E-Commerce Lakehouse Started")
 # COMMAND ----------
 
 
-from pyspark.sql import functions as F
-
-# Catalog configuration
-catalog = "workspace"
-
 # Source data directory
 raw_path = f"/Volumes/{catalog}/default/raw_data/"
 
@@ -57,9 +52,6 @@ print("Dataset configuration completed!")
 
 
 # COMMAND ----------
-
-
-from pyspark.sql import functions as F
 
 def ingest_to_bronze(table_name, file_name):
 
