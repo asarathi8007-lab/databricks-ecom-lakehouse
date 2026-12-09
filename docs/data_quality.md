@@ -42,3 +42,32 @@ Validation areas:
 - Null threshold monitoring
 - Referential integrity checks
 - Pipeline failure alerts
+
+## Validation Results
+
+| Validation | Result |
+|---|---|
+| Bronze ingestion | Passed |
+| Bronze record count verification | Passed |
+| Silver transformations | Passed |
+| Duplicate customer validation | Passed |
+| Gold table creation | Passed |
+| Gold analytics verification | Passed |
+| Dashboard KPI validation | Passed |
+
+### Customer Analytics Validation
+
+- Total records: 96,096
+- Distinct customer IDs: 96,096
+- Duplicate customer IDs: 0
+
+### Gold Table Record Counts
+
+| Gold Table | Records |
+|---|---:|
+| Sales Summary | 23 |
+| Customer Analytics | 96,096 |
+| Product Performance | 32,216 |
+| Payment Analytics | 5 |
+| Delivery Analytics | 99,441 |
+| Review Analytics | 98,410 |
