@@ -60,7 +60,7 @@ display(reviews_test.limit(10))
 # COMMAND ----------
 # Repair Bronze Reviews only if all review IDs are valid
 
-if invalid_reviews_test.count() == 0:
+if reviews_test.count() > 0 and invalid_reviews_test.count() == 0:
     reviews_test.write \
         .format("delta") \
         .mode("overwrite") \
