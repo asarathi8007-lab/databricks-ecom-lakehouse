@@ -481,6 +481,30 @@ reviews_clean.write \
 print("Silver reviews transformation completed!")
 print("Silver review records:", reviews_clean.count())
 
+# Validate review data
+
+print(
+    "Invalid review scores:",
+    reviews_clean.filter(
+        F.col("review_score").isNull() |
+        ~F.col("review_score").between(1, 5)
+    ).count()
+)
+
+print(
+    "Missing review creation dates:",
+    reviews_clean.filter(
+        F.col("review_creation_date").isNull()
+    ).count()
+)
+
+print(
+    "Missing review answer timestamps:",
+    reviews_clean.filter(
+        F.col("review_answer_timestamp").isNull()
+    ).count()
+)
+
 
 # COMMAND ----------
 
@@ -553,6 +577,30 @@ sellers_clean.write \
 
 print("Silver sellers transformation completed!")
 print("Cleaned seller records:", sellers_clean.count())
+
+# Validate seller data
+
+print(
+    "Missing seller IDs:",
+    sellers_clean.filter(F.col("seller_id").isNull()).count()
+)
+
+print(
+    "Missing seller ZIP prefixes:",
+    sellers_clean.filter(
+        F.col("seller_zip_code_prefix").isNull()
+    ).count()
+)
+
+print(
+    "Missing seller cities:",
+    sellers_clean.filter(F.col("seller_city").isNull()).count()
+)
+
+print(
+    "Missing seller states:",
+    sellers_clean.filter(F.col("seller_state").isNull()).count()
+)
 
 
 # COMMAND ----------
@@ -644,6 +692,43 @@ geo_clean.write \
 print("Silver geolocation transformation completed!")
 print("Cleaned records:", geo_clean.count())
 
+# Validate geolocation data
+
+print(
+    "Missing ZIP prefixes:",
+    geo_clean.filter(
+        F.col("geolocation_zip_code_prefix").isNull()
+    ).count()
+)
+
+print(
+    "Missing latitude:",
+    geo_clean.filter(
+        F.col("geolocation_lat").isNull()
+    ).count()
+)
+
+print(
+    "Missing longitude:",
+    geo_clean.filter(
+        F.col("geolocation_lng").isNull()
+    ).count()
+)
+
+print(
+    "Invalid latitude:",
+    geo_clean.filter(
+        ~F.col("geolocation_lat").between(-90, 90)
+    ).count()
+)
+
+print(
+    "Invalid longitude:",
+    geo_clean.filter(
+        ~F.col("geolocation_lng").between(-180, 180)
+    ).count()
+)
+
 
 # COMMAND ----------
 
@@ -719,6 +804,36 @@ categories_clean.write \
 
 print("Silver category translation completed!")
 print("Cleaned category records:", categories_clean.count())
+
+# Validate category translation data
+
+print(
+    "Missing Portuguese categories:",
+    categories_clean.filter(
+        F.col("product_category_name").isNull()
+    ).count()
+)
+
+print(
+    "Missing English categories:",
+    categories_clean.filter(
+        F.col("product_category_name_english").isNull()
+    ).count()
+)
+
+print(
+    "Empty Portuguese categories:",
+    categories_clean.filter(
+        F.trim(F.col("product_category_name")) == ""
+    ).count()
+)
+
+print(
+    "Empty English categories:",
+    categories_clean.filter(
+        F.trim(F.col("product_category_name_english")) == ""
+    ).count()
+)
 
 
 # COMMAND ----------
