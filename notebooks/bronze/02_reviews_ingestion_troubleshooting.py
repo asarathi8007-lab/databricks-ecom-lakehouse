@@ -59,14 +59,17 @@ display(reviews_test.limit(10))
 
 
 # COMMAND ----------
+# Repair Bronze Reviews only if all review IDs are valid
 
+if invalid_reviews_test.count() == 0:
+    reviews_test.write \
+        .format("delta") \
+        .mode("overwrite") \
+        .option("overwriteSchema", "true") \
+        .saveAsTable("workspace.bronze.reviews")
 
-reviews_test.write \
-    .format("delta") \
-    .mode("overwrite") \
-    .option("overwriteSchema", "true") \
-    .saveAsTable("workspace.bronze.reviews")
-
-print("Bronze reviews table successfully repaired!")
+    print("Bronze reviews table successfully repaired!")
+else:
+    print("ERROR: Invalid review IDs found. Bronze table was not overwritten.")
 
 
