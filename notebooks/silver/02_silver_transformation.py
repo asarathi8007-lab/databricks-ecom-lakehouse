@@ -276,6 +276,28 @@ payments_clean.write \
 print("Silver payments transformation completed!")
 print("Cleaned payment records:", payments_clean.count())
 
+# Validate numeric columns after type conversion
+
+print(
+    "Invalid payment_sequential:",
+    payments_clean.filter(F.col("payment_sequential").isNull()).count()
+)
+
+print(
+    "Invalid payment_installments:",
+    payments_clean.filter(F.col("payment_installments").isNull()).count()
+)
+
+print(
+    "Invalid payment_value:",
+    payments_clean.filter(F.col("payment_value").isNull()).count()
+)
+
+print(
+    "Negative payment values:",
+    payments_clean.filter(F.col("payment_value") < 0).count()
+)
+
 
 # COMMAND ----------
 
@@ -315,6 +337,10 @@ products = spark.table(f"{catalog}.bronze.products")
 
 print("Original product records:", products.count())
 
+# Data quality note:
+# Missing product attributes were already present in Bronze.
+# Preserve NULL values rather than replacing them with zero
+# or dropping product records.
 # Remove records without product_id
 products_clean = products.filter(
     F.col("product_id").isNotNull()
@@ -355,6 +381,24 @@ products_clean.write \
 
 print("Silver products transformation completed!")
 print("Cleaned product records:", products_clean.count())
+
+# Validate numeric columns after type conversion
+
+numeric_columns = [
+    "product_name_lenght",
+    "product_description_lenght",
+    "product_photos_qty",
+    "product_weight_g",
+    "product_length_cm",
+    "product_height_cm",
+    "product_width_cm"
+]
+
+for column in numeric_columns:
+    print(
+        f"Invalid {column}:",
+        products_clean.filter(F.col(column).isNull()).count()
+    )
 
 
 # COMMAND ----------
