@@ -1,6 +1,5 @@
 # Databricks notebook source
 from pyspark.sql import functions as F
-from pyspark.sql.window import Window
 
 catalog = "workspace"
 
@@ -56,11 +55,6 @@ print("Cleaned records:", customers_clean.count())
 print("Customer Silver transformation completed!")
 
 # COMMAND ----------
-
-
-from pyspark.sql import functions as F
-
-catalog = "workspace"
 
 # Read Bronze orders table
 orders = spark.table(f"{catalog}.bronze.orders")
@@ -146,10 +140,7 @@ silver_orders.printSchema()
 
 # COMMAND ----------
 
-### For creating silver layer orders table
-from pyspark.sql import functions as F
-
-catalog = "workspace"
+### For creating silver layer orders_items table
 
 # Read Bronze order_items
 items = spark.table(f"{catalog}.bronze.order_items")
@@ -217,9 +208,6 @@ silver_items.printSchema()
 # COMMAND ----------
 
 ### For creating Silver layer payments table
-from pyspark.sql import functions as F
-
-catalog = "workspace"
 
 # Read Bronze payments table
 payments = spark.table(f"{catalog}.bronze.payments")
@@ -295,9 +283,6 @@ display(
 # COMMAND ----------
 
 ### Silver layer code for products table
-from pyspark.sql import functions as F
-
-catalog = "workspace"
 
 # Read Bronze products
 products = spark.table(f"{catalog}.bronze.products")
@@ -382,11 +367,6 @@ silver_products.printSchema()
 
 ### For creating Silver layer review table
 
-
-from pyspark.sql import functions as F
-
-catalog = "workspace"
-
 reviews = spark.table(f"{catalog}.bronze.reviews")
 
 # Remove records without review ID
@@ -463,9 +443,6 @@ display(silver_reviews.limit(10))
 # COMMAND ----------
 
 ### Code for transforming and saving Silver layer seller table
-from pyspark.sql import functions as F
-
-catalog = "workspace"
 
 # Read Bronze sellers
 sellers = spark.table(f"{catalog}.bronze.sellers")
@@ -541,9 +518,6 @@ silver_sellers.printSchema()
 # COMMAND ----------
 
 ### code for transforming and saving Silver layer geolocation table
-from pyspark.sql import functions as F
-
-catalog = "workspace"
 
 # Read Bronze geolocation
 geo = spark.table(f"{catalog}.bronze.geolocation")
@@ -637,11 +611,6 @@ silver_geo.printSchema()
 
 ### code for transforming and saving Silver layer category translation table
 
-
-from pyspark.sql import functions as F
-
-catalog = "workspace"
-
 # Read Bronze category translation
 categories = spark.table(
     f"{catalog}.bronze.category_translation"
@@ -684,7 +653,6 @@ print("Cleaned category records:", categories_clean.count())
 
 # COMMAND ----------
 
-
 silver_categories = spark.table(
     "workspace.silver.category_translation"
 )
@@ -712,7 +680,6 @@ silver_categories.printSchema()
 # COMMAND ----------
 
 ### Sliver layer final verification
-catalog = "workspace"
 
 silver_tables = [
     "customers",
