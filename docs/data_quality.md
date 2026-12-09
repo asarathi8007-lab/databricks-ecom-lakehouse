@@ -27,7 +27,7 @@ Validation areas:
 - Date parsing
 - Text standardization
 
-### Orders
+Orders:
 - Total records retained: 99,441
 - Missing purchase timestamps: 0
 - Missing approval timestamps: 160
