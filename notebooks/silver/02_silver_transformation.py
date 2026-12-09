@@ -140,7 +140,7 @@ silver_orders.printSchema()
 
 # COMMAND ----------
 
-### For creating silver layer orders_items table
+### For creating silver layer order_items table
 
 # Read Bronze order_items
 items = spark.table(f"{catalog}.bronze.order_items")
